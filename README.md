@@ -1,11 +1,11 @@
-# react-node-app
+# Do Your Image
 
-This project is a full-stack application built with React for the client-side and Node.js for the server-side. 
+**Do Your Image** is a professional full-stack application that combines React frontend with Node.js backend, featuring AI-powered image generation capabilities. Create stunning professional images with advanced AI technology. 
 
 ## Project Structure
 
 ```
-react-node-app
+do-your-image
 ├── client
 │   ├── src
 │   │   ├── components

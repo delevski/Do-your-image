@@ -1,5 +1,5 @@
 {
-  "name": "react-node-app-server",
+  "name": "do-your-image-server",
   "version": "1.0.0",
   "main": "src/app.ts",
   "scripts": {

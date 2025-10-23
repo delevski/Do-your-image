@@ -1,6 +1,6 @@
 # MCP Integration Guide
 
-This project now includes integration with the nanobananaMCP server for AI-powered image generation.
+**Do Your Image** now includes integration with the nanobananaMCP server for AI-powered image generation.
 
 ## Setup Instructions
 

@@ -37,7 +37,7 @@ const App: React.FC = () => {
                         WebkitTextFillColor: 'transparent',
                         backgroundClip: 'text'
                     }}>
-                        🚀 React Node App
+                        🎨 Do Your Image
                     </h1>
                     <div style={{
                         display: 'flex',
@@ -165,7 +165,7 @@ const App: React.FC = () => {
                 marginTop: 'auto'
             }}>
                 <p style={{ margin: 0, opacity: 0.8 }}>
-                    Built with React, Node.js, and Claude Skills Integration
+                    Built with React, Node.js, and AI Image Generation
                 </p>
             </footer>
 
