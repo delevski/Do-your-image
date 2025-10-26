@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 /**
  * Simple Test Suite
- * Basic functionality tests for the React-Node application
+ * Basic functionality tests for the Do Your Image application
  */
 
 test.describe('Basic Application Tests', () => {
@@ -10,44 +10,45 @@ test.describe('Basic Application Tests', () => {
     await page.goto('/');
     
     // Check page title
-    await expect(page).toHaveTitle(/React Node App/);
+    await expect(page).toHaveTitle(/Do Your Image - AI Image Generator/);
     
     // Check main heading
-    await expect(page.locator('h1')).toContainText('React Node App with MCP & Claude Skills Integration');
+    await expect(page.locator('h1')).toContainText('🎨 Do Your Image');
   });
 
   test('should display all main sections', async ({ page }) => {
     await page.goto('/');
     
     // Check for main sections
-    await expect(page.locator('h2:has-text("API Response")')).toBeVisible();
-    await expect(page.locator('h2:has-text("MCP Image Generator")')).toBeVisible();
-    await expect(page.locator('h2:has-text("Claude Skills Integration")')).toBeVisible();
+    await expect(page.locator('h2:has-text("📡 API Status")')).toBeVisible();
+    await expect(page.locator('h2:has-text("🎨 MCP Image Generator")')).toBeVisible();
   });
 
-  test('should have working skill tabs', async ({ page }) => {
-    await page.goto('/');
-    
-    // Test Documents tab
-    await page.click('button:has-text("📄 Documents")');
-    await expect(page.locator('h3:has-text("Document Creation Skills")')).toBeVisible();
-    
-    // Test Creative tab
-    await page.click('button:has-text("🎨 Creative")');
-    await expect(page.locator('h3:has-text("Creative & Design Skills")')).toBeVisible();
-    
-    // Test Development tab
-    await page.click('button:has-text("💻 Development")');
-    await expect(page.locator('h3:has-text("Development & Code Tools")')).toBeVisible();
-  });
-
-  test('should have form elements', async ({ page }) => {
+  test('should have working form elements', async ({ page }) => {
     await page.goto('/');
     
     // Check for form elements
     await expect(page.locator('select')).toBeVisible();
     await expect(page.locator('textarea')).toBeVisible();
-    await expect(page.locator('button')).toBeVisible();
+    
+    // Check for specific buttons (avoiding strict mode violation)
+    await expect(page.locator('button:has-text("✨ Generate Image")')).toBeVisible();
+    await expect(page.locator('button:has-text("📊 Get MCP Status")')).toBeVisible();
+  });
+
+  test('should have MCP status indicator', async ({ page }) => {
+    await page.goto('/');
+    
+    // Check for MCP enabled indicator
+    await expect(page.locator('span:has-text("MCP Enabled")')).toBeVisible();
+  });
+
+  test('should have proper form labels', async ({ page }) => {
+    await page.goto('/');
+    
+    // Check for form labels
+    await expect(page.locator('label:has-text("Generation Type:")')).toBeVisible();
+    await expect(page.locator('label:has-text("Prompt:")')).toBeVisible();
   });
 });
 
